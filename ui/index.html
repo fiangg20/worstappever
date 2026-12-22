@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src https: data:; frame-src https://www.youtube.com; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tayang</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="lead">
+    <button class="icon" id="menu" title="Toggle sidebar" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.5 5v14"/></svg></button>
+    <a class="brand" href="#/home"><svg viewBox="0 0 32 32" class="mark"><rect width="32" height="32" rx="9"/><circle cx="10" cy="22" r="3"/><path d="M8 14a10 10 0 0 1 10 10M8 7a17 17 0 0 1 17 17"/></svg><span>Tayang</span></a>
+  </div>
+  <form class="search" id="search" role="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="query" type="search" placeholder="Search videos" autocomplete="off" aria-label="Search videos">
+    <kbd>/</kbd>
+  </form>
+  <div class="tail">
+    <button class="icon" id="theme" title="Switch theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" class="solid"/></svg></button>
+    <button class="button primary" id="account">Sign in</button>
+  </div>
+</header>
+<nav class="side" id="side">
+  <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a>
+  <a href="#/subscriptions" data-nav="subscriptions"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.5a3 3 0 0 1 0 5.5M17 14.5a6 6 0 0 1 4 5.5"/></svg><span>Subscriptions</span></a>
+  <p>Your library</p>
+  <a href="#/history" data-nav="history"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4.5l3 2"/></svg><span>History</span></a>
+  <a href="#/later" data-nav="later"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>Watch later</span></a>
+  <a href="#/liked" data-nav="liked"><svg viewBox="0 0 24 24"><path d="M12 20 4.5 12.8a4.8 4.8 0 0 1 7.5-6 4.8 4.8 0 0 1 7.5 6z"/></svg><span>Liked videos</span></a>
+</nav>
+<main id="main" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
