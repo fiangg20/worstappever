@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - run: cargo test --release
+
+      - run: cargo build --release
+
+      - name: Rename output
+        shell: bash
+        run: mv target/release/tayang.exe target/release/Tayang.tmp && mv target/release/Tayang.tmp target/release/Tayang.exe
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tayang
+          path: target/release/Tayang.exe
+          if-no-files-found: error
+
+      - name: Publish to Releases
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest target/release/Tayang.exe --title "Build ${{ github.run_number }}" --notes "Latest build." --target "${{ github.sha }}"
